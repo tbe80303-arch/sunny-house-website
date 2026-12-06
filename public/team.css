@@ -1,4 +1,4 @@
-.team,.teaching { scroll-margin-top:24px; }
+#home-team { scroll-margin-top: 86px; }
 .team {
   background: radial-gradient(ellipse at 85% 12%, #22594b 0, transparent 46%), var(--darker);
   color: #fffdf7;

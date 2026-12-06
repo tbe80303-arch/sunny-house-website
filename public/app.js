@@ -74,6 +74,74 @@ function home(anchor) {
     </div>
     <figure class="figure"><img class="founder-portrait" src="/images/ms-thuy-tesol.webp" alt="Ms Thủy mặc áo tốt nghiệp và cầm bìa chứng chỉ TESOL" width="850" height="830" fetchpriority="high"><figcaption class="nametag">Ms Thủy <span>Founder SUNNY HOUSE</span></figcaption></figure>
   </div><div class="wrap">${credentials}</div></section>
+  <section class="team" id="home-team" aria-labelledby="team-title">
+   <div class="wrap">
+    <div class="team-heading">
+      <h2 id="team-title">Đội ngũ <span>giảng dạy</span></h2>
+      <p class="team-intro">Gặp thầy cô và xem mỗi người phụ trách chương trình nào tại Sunny House.</p>
+    </div>
+    <div class="team-grid">
+      <figure class="team-member">
+        <div class="team-photo portrait-1" role="img" aria-label="Chân dung Ms Yến"></div>
+        <figcaption><strong>Ms Yến</strong><span>Tiếng Anh giao tiếp cơ bản</span></figcaption>
+      </figure>
+      <figure class="team-member">
+        <div class="team-photo portrait-2" role="img" aria-label="Chân dung Ms Hội"></div>
+        <figcaption><strong>Ms Hội</strong><span>Luyện thi VSTEP</span></figcaption>
+      </figure>
+      <figure class="team-member">
+        <div class="team-photo portrait-4" role="img" aria-label="Chân dung Ms Nguyệt"></div>
+        <figcaption><strong>Ms Nguyệt</strong><span>Tiếng Anh giao tiếp cơ bản</span></figcaption>
+      </figure>
+      <figure class="team-member">
+        <div class="team-photo portrait-3" role="img" aria-label="Chân dung Mr Tuấn"></div>
+        <figcaption><strong>Mr Tuấn</strong><span>Cambridge English</span></figcaption>
+      </figure>
+    </div>
+   </div>
+  </section>
+  <section class="wrap teaching" id="lop-hoc" aria-labelledby="program-title">
+    <h2 id="program-title">Các chương trình giảng dạy</h2>
+    <div class="program-grid">
+      <article class="program program-cambridge">
+        <h3>Cambridge</h3>
+        <div>
+          <ul class="course-links">
+            <li><a href="#course/starters">Starters</a></li>
+            <li><a href="#course/movers">Movers</a></li>
+            <li><a href="#course/flyers">Flyers</a></li>
+            <li>KET</li>
+          </ul>
+          <p>Cùng Ms Thủy, Mr Tuấn và đội ngũ giáo viên.</p>
+        </div>
+      </article>
+      <article class="program program-school">
+        <h3>Tiếng Anh thiếu nhi &amp; THCS</h3>
+        <div>
+          <ul>
+            <li><a href="#course/global-6">Global Success 6</a></li>
+            <li><a href="#practice/flyers">Luyện giải đề Flyers</a></li>
+            <li><a href="#course/kids-debate">Debate – Tranh luận tiếng Anh</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="program program-speaking">
+        <h3>Tiếng Anh giao tiếp</h3>
+        <div>
+          <dl>
+            <div><dt>Giao tiếp cơ bản</dt><dd>Ms Nguyệt và Ms Yến</dd></div>
+            <div><dt>Giao tiếp chuyên sâu</dt><dd>Ms Thủy</dd></div>
+            <div><dt>Giao tiếp chuyên ngành Marketing</dt><dd>Mr Phong</dd></div>
+          </dl>
+          <p class="schedule">Khai giảng lớp A2–B1 vào tối thứ 2, 4, 6</p>
+        </div>
+      </article>
+      <article class="program program-test">
+        <h3>Luyện thi chứng chỉ</h3>
+        <div><p><strong>VSTEP</strong> cùng Ms Hội.</p><p><a href="#consult">Hỏi về lớp luyện thi VSTEP</a></p></div>
+      </article>
+    </div>
+  </section>
   <section class="section" id="home-path" aria-labelledby="home-path-title"><div class="wrap">
     <h2 id="home-path-title">Chọn lộ trình học phù hợp</h2>
     <p class="intro">Xem nội dung, thời lượng và học phí của từng chương trình.</p>
@@ -123,80 +191,10 @@ function home(anchor) {
   </div></section>
   <section class="section landing-cta"><div class="wrap landing-split"><div><h2>Trao đổi về lộ trình của con</h2><p>Cho Ms Thủy biết độ tuổi và mục tiêu học để được tư vấn bước tiếp theo.</p></div><div class="actions">${button('consult','Nhận tư vấn','gold')}${button('about','Giới thiệu Ms Thủy','outline')}</div></div></section>
   </div>`;
-  if(anchor==='path'||anchor==='questions')scrollToSection(document.getElementById('home-'+anchor));
+  if(['path','questions','team'].includes(anchor))scrollToSection(document.getElementById('home-'+anchor));
 }
 function about() {
   main.innerHTML=section('Về SUNNY HOUSE','<article class="card"><h3>Ms Thủy · Founder SUNNY HOUSE</h3><p>Ms Thủy sinh năm 2000, tốt nghiệp ngành Ngôn ngữ Anh tại Trường Đại học Công nghiệp. Cô có chứng chỉ nghiệp vụ sư phạm cấp tiểu học và THCS, cùng chứng chỉ TESOL.</p><p>Cô có hơn 6 năm kinh nghiệm dạy trẻ mầm non, học sinh tiểu học và tiếng Anh giao tiếp cho người đi làm.</p>'+button('consult','Nhận tư vấn','gold')+'</article>');
-  main.insertAdjacentHTML('beforeend', `
-<section class="team" id="doi-ngu" aria-labelledby="team-title">
- <div class="wrap">
-  <div class="team-heading">
-    <h2 id="team-title">Đội ngũ <span>giảng dạy</span></h2>
-    <p class="team-intro">Gặp thầy cô và xem mỗi người phụ trách chương trình nào tại Sunny House.</p>
-  </div>
-  <div class="team-grid">
-    <figure class="team-member">
-      <div class="team-photo portrait-1" role="img" aria-label="Chân dung Ms Yến"></div>
-      <figcaption><strong>Ms Yến</strong><span>Tiếng Anh giao tiếp cơ bản</span></figcaption>
-    </figure>
-    <figure class="team-member">
-      <div class="team-photo portrait-2" role="img" aria-label="Chân dung Ms Hội"></div>
-      <figcaption><strong>Ms Hội</strong><span>Luyện thi VSTEP</span></figcaption>
-    </figure>
-    <figure class="team-member">
-      <div class="team-photo portrait-4" role="img" aria-label="Chân dung Ms Nguyệt"></div>
-      <figcaption><strong>Ms Nguyệt</strong><span>Tiếng Anh giao tiếp cơ bản</span></figcaption>
-    </figure>
-    <figure class="team-member">
-      <div class="team-photo portrait-3" role="img" aria-label="Chân dung Mr Tuấn"></div>
-      <figcaption><strong>Mr Tuấn</strong><span>Cambridge English</span></figcaption>
-    </figure>
-  </div>
- </div>
-</section>
-<section class="wrap teaching" id="lop-hoc" aria-labelledby="program-title">
-  <h2 id="program-title">Các chương trình giảng dạy</h2>
-  <div class="program-grid">
-    <article class="program program-cambridge">
-      <h3>Cambridge</h3>
-      <div>
-        <ul class="course-links">
-          <li><a href="#course/starters">Starters</a></li>
-          <li><a href="#course/movers">Movers</a></li>
-          <li><a href="#course/flyers">Flyers</a></li>
-          <li>KET</li>
-        </ul>
-        <p>Cùng Ms Thủy, Mr Tuấn và đội ngũ giáo viên.</p>
-      </div>
-    </article>
-    <article class="program program-school">
-      <h3>Tiếng Anh thiếu nhi &amp; THCS</h3>
-      <div>
-        <ul>
-          <li><a href="#course/global-6">Global Success 6</a></li>
-          <li><a href="#practice/flyers">Luyện giải đề Flyers</a></li>
-          <li><a href="#course/kids-debate">Debate – Tranh luận tiếng Anh</a></li>
-        </ul>
-      </div>
-    </article>
-    <article class="program program-speaking">
-      <h3>Tiếng Anh giao tiếp</h3>
-      <div>
-        <dl>
-          <div><dt>Giao tiếp cơ bản</dt><dd>Ms Nguyệt và Ms Yến</dd></div>
-          <div><dt>Giao tiếp chuyên sâu</dt><dd>Ms Thủy</dd></div>
-          <div><dt>Giao tiếp chuyên ngành Marketing</dt><dd>Mr Phong</dd></div>
-        </dl>
-        <p class="schedule">Khai giảng lớp A2–B1 vào tối thứ 2, 4, 6</p>
-      </div>
-    </article>
-    <article class="program program-test">
-      <h3>Luyện thi chứng chỉ</h3>
-      <div><p><strong>VSTEP</strong> cùng Ms Hội.</p><p><a href="#consult">Hỏi về lớp luyện thi VSTEP</a></p></div>
-    </article>
-  </div>
-</section>
-  `);
 }
 function courseCard(key,description='') {
   return '<article class="card stage"><h3>'+esc(courseNames[key])+'</h3>'+
@@ -877,7 +875,7 @@ $('#staff-logout').onclick=async()=>{
 };
 bindPageScroll($('.header'),$('#back-to-top'));
 window.addEventListener('hashchange',()=>{
-  if(!/^#home\/(path|questions)$/.test(location.hash))window.scrollTo(0,0);
+  if(!/^#home\/(path|questions|team)$/.test(location.hash))window.scrollTo(0,0);
   void render();
 });
 try {await refresh();} catch {state={user:null,unlocked:false};}
