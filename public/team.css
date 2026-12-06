@@ -1,0 +1,79 @@
+.team,.teaching { scroll-margin-top:24px; }
+.team {
+  background: radial-gradient(ellipse at 85% 12%, #22594b 0, transparent 46%), var(--darker);
+  color: #fffdf7;
+  padding-block: clamp(38px, 6.5vw, 84px);
+}
+.team > .wrap { width: min(1240px, calc(100% - 56px)); }
+.team-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(15rem, .55fr);
+  align-items: end;
+  gap: 14px clamp(16px, 4vw, 56px);
+  margin-bottom: clamp(20px, 3.4vw, 42px);
+}
+.team-heading h2 { margin: 0; font-size: clamp(2.25rem, 5.2vw, 4.6rem); text-wrap: wrap; }
+.team-heading h2 span { color: var(--gold); }
+.team-intro { max-width: 32ch; color: #dceee5; }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.65vw, 22px); }
+.team-member {
+  margin: 0;
+  overflow: hidden;
+  background: #fffdf7;
+  color: var(--ink);
+  border: 1px solid #ffffff50;
+  border-radius: 17px;
+  box-shadow: 0 16px 32px #052b2359;
+  min-width: 0;
+}
+.team-photo {
+  aspect-ratio: 1;
+  width: 100%;
+  background-image: url("/images/teaching-team.webp");
+  background-size: 203.90244%;
+  background-repeat: no-repeat;
+  background-color: #e5d5bf;
+}
+.portrait-1 { background-position:1.095% 1.095%; }
+.portrait-2 { background-position:99.061% 1.095%; }
+.portrait-3 { background-position:1.095% 99.061%; }
+.portrait-4 { background-position:99.061% 99.061%; }
+.team-member figcaption {
+  position: relative;
+  padding: 0 clamp(10px, 1.5vw, 20px) 17px;
+}
+.team-member strong {
+  position: relative;
+  display: table;
+  margin: -14px 0 8px;
+  padding: 3px 13px;
+  border-radius: 8px;
+  background: var(--gold);
+  font-size: clamp(1.03rem, 2vw, 1.3rem);
+  letter-spacing: -.02em;
+}
+.team-member span { display: block; color: var(--muted); font-size: .93rem; }
+.teaching h2 { font-size: clamp(1.75rem, 3.6vw, 2.8rem); }
+.teaching { padding-block:28px clamp(42px,7vw,76px); }
+.program-grid { margin-top:24px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:16px; }
+.program { --tint:#f8e0e5; --edge:#d5a7b3; min-width:0; border:1px solid var(--edge); border-radius:16px; background:#fffdf7; overflow:hidden; }
+.program-school { --tint:#dfedf8; --edge:#a9c9df; }
+.program-speaking { --tint:#e3edcf; --edge:#bdce9e; }
+.program-test { --tint:#eee3f7; --edge:#c9b2de; }
+.program h3 { margin: 0; background:var(--tint); padding:17px 20px; font-size:1.25rem; }
+.program > div { padding:17px 20px; }
+.program ul { margin:0; padding-left:20px; }
+.program li + li,.program p + p { margin-top:5px; }
+.program a { font-weight:720; }
+.program .course-links { display:flex; flex-wrap:wrap; gap:6px 14px; padding:0; list-style:none; margin-bottom:10px; font-weight:720; }
+.program .course-links li { margin:0; }
+.program dt { font-weight:720; }
+.program :is(p,dl,dd) { margin: 0; }
+.program dl > div + div { margin-top:6px; }
+.program .schedule { display:inline-block; background:#fff0bd; border-radius:9px; padding:6px 9px; margin-top:12px; font-weight:720; font-size:.91rem; }
+@media (max-width: 720px) {
+  .team > .wrap { width: calc(100% - 32px); }
+  .team-heading { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .program-grid { grid-template-columns: 1fr; }
+}
