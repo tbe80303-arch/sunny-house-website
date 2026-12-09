@@ -217,25 +217,24 @@ function conversationOverview() {
   const plans=teacher.feeSections[0].blocks[0].rows;
   const [,monthlyFee,sixMonthFee]=plans.find(([label])=>label==='Học phí');
   const [,monthlyLength,sixMonthLength]=plans.find(([label])=>label==='Thời lượng');
+  const planSummary=`<ul>
+          <li>Gói tháng: ${esc(monthlyFee)} · ${esc(monthlyLength)}</li>
+          <li>Gói 6 tháng: ${esc(sixMonthFee)} · ${esc(sixMonthLength)}</li>
+        </ul>`;
   const hotelLessons=hotel.stages.reduce((total,stage)=>total+stage.units.length,0);
   main.innerHTML=section('Tiếng Anh giao tiếp',`
     <div class="grid two">
       <article class="card stage">
         <h2>${esc(teacher.name)}</h2>
         <p>${esc(teacher.overview)}</p>
-        <ul>
-          <li>Gói tháng: ${esc(monthlyFee)} · ${esc(monthlyLength)}</li>
-          <li>Gói 6 tháng: ${esc(sixMonthFee)} · ${esc(sixMonthLength)}</li>
-        </ul>
+        ${planSummary}
         ${button('course/conversation/teachers','Xem lộ trình cho giáo viên','outline')}
       </article>
       <article class="card stage">
         <h2>${esc(hotel.name)}</h2>
         <p>${esc(hotel.overview)}</p>
-        <ul>
-          <li>${hotelLessons} bài, từ đón khách và đặt phòng đến xử lý phàn nàn và thanh toán.</li>
-          <li>Học phí: ${esc(hotel.fees[0][1])}.</li>
-        </ul>
+        <p>${hotelLessons} bài, từ đón khách và đặt phòng đến xử lý phàn nàn và thanh toán.</p>
+        ${planSummary}
         ${button('course/conversation/hospitality','Xem lộ trình Quản trị khách sạn','outline')}
       </article>
     </div>`, 'Chọn chủ đề theo công việc và xem học phí, nội dung từng bài.');

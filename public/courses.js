@@ -30,6 +30,11 @@ const globalSuccess = grade => ({
   stages: roadmaps['global-' + grade]
 });
 
+const conversationFees = {
+  feeSections: courseFees.conversation,
+  feeNote: 'Dấu — đánh dấu ô chưa có thông tin trong bảng English for Work. Lịch học linh động, vui lòng liên hệ trung tâm để thống nhất ngày và giờ.',
+};
+
 export const courses = {
   starters: cambridge('starters', 'Get Ready for Starters',
     'Chương trình Pre-A1 gồm phần Hello, 15 chủ đề và 3 phần ôn tập, kết hợp luyện bốn kỹ năng theo định dạng Cambridge Starters.'),
@@ -40,18 +45,14 @@ export const courses = {
   conversation: {
     name: 'Tiếng Anh giao tiếp cho giáo viên',
     overview: 'Lộ trình thực hành tiếng Anh để giao tiếp hằng ngày, điều hành lớp học và trao đổi với phụ huynh, đồng nghiệp.',
-    feeSections: courseFees.conversation,
-    feeNote: 'Dấu — đánh dấu ô chưa có thông tin trong bảng English for Work. Lịch học linh động, vui lòng liên hệ trung tâm để thống nhất ngày và giờ.',
+    ...conversationFees,
     roadmapNote: 'Lộ trình đề xuất gồm 12 buổi mỗi tháng. Gói tháng bắt đầu với 12 buổi đầu, gói 6 tháng gồm 72 buổi và có thể điều chỉnh theo mục tiêu giảng dạy.',
     stages: teacherRoadmap
   },
   hospitality: {
     name: 'Tiếng Anh giao tiếp chuyên ngành Quản trị khách sạn',
     overview: 'Luyện giao tiếp với khách ở quầy lễ tân, trong thời gian lưu trú và tại nhà hàng. Mỗi bài có từ vựng, mẫu câu và tình huống đóng vai.',
-    fees: [
-      ['Học phí', 'Liên hệ Sunny House để xác nhận'],
-      ['Lịch học và thời lượng', 'Liên hệ Sunny House để xác nhận']
-    ],
+    ...conversationFees,
     roadmapNote: 'Tài liệu hiện có 28 bài. Lộ trình giữ số thứ tự của tài liệu gốc, trong đó chưa có bài 22 và bài 26.',
     stages: hospitalityRoadmap
   },
