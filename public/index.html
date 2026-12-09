@@ -9,6 +9,7 @@
   <meta property="og:site_name" content="SUNNY HOUSE">
   <meta property="og:title" content="SUNNY HOUSE — Học tiếng Anh cùng MS Thủy">
   <meta property="og:description" content="Bài đầu vào, học liệu và lộ trình tiếng Anh cùng MS Thủy tại SUNNY HOUSE.">
+  <link rel="icon" type="image/jpeg" href="/images/sunny-house-logo.jpg">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/landing.css">
   <link rel="stylesheet" href="/teacher.css">
@@ -17,9 +18,10 @@
   <script type="module" src="/app.js"></script>
 </head>
 <body>
+<a class="skip-link" id="skip-main" href="#main">Chuyển đến nội dung</a>
 <header class="header">
   <div class="navwrap">
-    <a href="#home" class="brand"><span class="sun" aria-hidden="true">☀</span><span>SUNNY <b>HOUSE</b></span></a>
+    <a href="#home" class="brand"><img class="brand-mark" src="/images/sunny-house-logo.jpg" alt="" width="42" height="60"><span>Sunny House</span></a>
     <button class="menu" id="menu" aria-controls="nav" aria-expanded="false">☰ <span>Menu</span></button>
     <nav id="nav" aria-label="Điều hướng chính">
       <div class="nav-group">
@@ -79,6 +81,7 @@
         <button class="nav-toggle" type="button" aria-label="Mục con của Về SUNNY HOUSE" aria-expanded="false" aria-controls="nav-options-5"><span aria-hidden="true"></span></button>
         <ul id="nav-options-5" class="nav-options" hidden>
           <li><a href="#about">Giới thiệu Ms Thủy</a></li>
+          <li><a href="#home/team">Đội ngũ giảng dạy</a></li>
           <li><a href="#home/path">Lộ trình học</a></li>
           <li><a href="#home/questions">Câu hỏi thường gặp</a></li>
         </ul>
@@ -105,7 +108,7 @@
   </div>
 </header>
 <aside id="teacher-nav" class="staff-nav" hidden aria-label="Khu vực giảng viên">
-  <a href="#teacher" class="brand"><span class="sun" aria-hidden="true">☀</span>SUNNY HOUSE</a>
+  <a href="#teacher" class="brand"><img class="brand-mark" src="/images/sunny-house-logo.jpg" alt="" width="42" height="60"><span>Sunny House</span></a>
   <p class="staff-label">Khu vực giảng viên</p>
   <nav aria-label="Điều hướng giảng viên">
     <a href="#teacher" data-staff-page="classes">Lớp và buổi học</a>
@@ -115,8 +118,7 @@
   </nav>
   <div class="staff-exit"><a href="#home">Về trang chủ</a><button type="button" id="staff-logout">Đăng xuất</button><p class="notice" role="status"></p></div>
 </aside>
-<main id="main"></main>
-<footer><div class="wrap foot"><div><a href="#home" class="brand"><span class="sun" aria-hidden="true">☀</span>SUNNY HOUSE</a><p>Học tiếng Anh cùng MS Thủy</p></div><div class="actions"><a href="tel:0343027537">Gọi ngay</a><a href="https://zalo.me/0343027537">Nhắn Zalo</a><a href="mailto:lathuy32@gmail.com">Email</a></div></div></footer>
-<button type="button" class="back-to-top" id="back-to-top" hidden>Về đầu trang</button>
+<main id="main" tabindex="-1"></main>
+<footer><div class="wrap foot"><div><a href="#home" class="brand"><img class="brand-mark" src="/images/sunny-house-logo.jpg" alt="" width="42" height="60"><span>Sunny House</span></a><p>Học tiếng Anh cùng MS Thủy</p></div><div class="actions"><a href="tel:0343027537">Gọi ngay</a><a href="https://zalo.me/0343027537">Nhắn Zalo</a><a href="mailto:lathuy32@gmail.com">Email</a><button type="button" class="back-to-top" id="back-to-top" hidden>Về đầu trang</button></div></div></footer>
 </body>
 </html>

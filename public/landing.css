@@ -20,26 +20,21 @@
 .header .nav-options a:hover, .header .nav-options a:focus-visible { background: #e5f3eb; text-decoration: none; }
 @keyframes sunny-menu-in { from { opacity: 0; } to { opacity: 1; } }
 
-.landing .hero { padding: clamp(34px, 6vw, 86px) 0 26px; background: radial-gradient(ellipse at 78% 52%, #1d7869, transparent 57%), #073f36; }
+.landing .hero { padding: clamp(32px, 6vw, 80px) 0 28px; background: var(--darker); }
 .landing-hero { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); align-items: center; gap: clamp(20px, 5vw, 74px); }
-.landing .hero-label, .landing-label { font-size: .875rem; font-weight: 800; letter-spacing: .1em; }
-.landing p.hero-label { color: #f8df9f; margin-bottom: 17px; }
-.landing .hero h1 { font-size: clamp(2.8rem, 5.5vw, 5.25rem); line-height: 1.05; text-wrap: balance; }
+.landing .hero h1 { font-size: clamp(2.7rem, 5.2vw, 4.75rem); line-height: 1.05; text-wrap: balance; }
 .landing .hero-copy { animation: sunny-hero-in .48s ease-out both; }
-.landing .figure { min-height: 0; animation: sunny-hero-in .58s ease-out both; }
+.landing .figure { min-height: 0; }
 .landing .figure::before { inset: 6% 6% 7%; border: 0; background: #cfeee4; border-radius: 48% 48% 18px 18px; }
-.landing .figure::after { inset: 3% 3% 10%; border-style: solid; border-color: #fae3a66e; }
-.landing .founder-portrait { height: clamp(295px, 37vw, 470px); filter: drop-shadow(0 8px 10px #0c493557); }
-.landing .nametag { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; box-shadow: 0 8px 28px #063b3340; }
+.landing .figure::after { content: none; }
+.landing .founder-portrait { height: clamp(295px, 37vw, 470px); }
+.landing .nametag { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; }
 .landing .nametag span { font-size: .875rem; color: var(--muted); }
-.landing .credentials { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; padding: 16px 0 0; border: 0; border-top: 1px solid #689888; margin-top: 38px; }
+.landing .credentials { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; padding: 16px 0 0; border: 0; border-top: 1px solid #689888; margin-top: 40px; }
 .landing .credentials div { padding: 0; border: 0; }
 .landing .credentials span { display: block; }
-.landing .section { padding-block: clamp(37px, 6vw, 81px); }
+.landing .section { padding-block: clamp(40px, 6vw, 80px); }
 .landing .section h2 { max-width: 24ch; }
-.landing-label { color: #216c5b; }
-.landing .card { transition: transform .2s ease, box-shadow .2s ease; }
-.landing .card:focus-within { box-shadow: 0 8px 22px #073f3617; }
 .landing-split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(18px, 5vw, 72px); align-items: start; }
 .landing-quick, .landing-faq { display: grid; gap: 10px; }
 .landing-quick a, .landing-faq details { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 15px 18px; }
@@ -53,9 +48,6 @@
 .landing-cta .actions { justify-content: flex-end; }
 @keyframes sunny-hero-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-@media (hover:hover) and (pointer:fine) {
-  .landing .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px #073f3617; }
-}
 @media (max-width:1180px) {
   .header nav.open { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 12px; max-height: calc(100dvh - 78px); overflow: auto; }
   .nav-group { align-self: start; display: grid; grid-template-columns: minmax(0,1fr) auto; border: 1px solid var(--line); }
@@ -66,7 +58,7 @@
 }
 @media (max-width:650px) {
   .landing-hero, .landing-split { grid-template-columns: minmax(0,1fr); }
-  .landing .hero h1 { font-size: clamp(2.55rem, 11vw, 4.1rem); }
+  .landing .hero h1 { font-size: clamp(2.3rem, 9.2vw, 4rem); }
   .landing .figure { max-width: 380px; margin-inline: auto; }
   .landing .founder-portrait { height: clamp(250px, 78vw, 340px); }
   .landing .credentials { grid-template-columns: minmax(0,1fr); }
@@ -74,50 +66,21 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .landing *, .nav-options, .nav-toggle span { animation: none !important; transition: none !important; }
-  .landing .card:hover { transform: none; }
 }
 
 .landing #home-path { background: #fbf8ef; }
 .landing #home-path h2 { max-width: none; margin-bottom: 12px; }
 .roadmap-grid { gap: 20px; }
 .roadmap-card {
-  --roadmap-tile: #e4eddb;
-  --roadmap-accent: #204c3c;
-  background: #fffefa;
-  padding: clamp(18px, 2.5vw, 30px);
-}
-.roadmap-card.global { --roadmap-tile: #fbe8b2; --roadmap-accent: #674b16; }
-.roadmap-card.debate { --roadmap-tile: #f3ded6; --roadmap-accent: #693c34; }
-.roadmap-card.teachers { --roadmap-tile: #deebf5; --roadmap-accent: #224b64; }
-.roadmap-art {
   display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: clamp(79px, 8.3vw, 100px);
-  padding: 14px 21px;
-  border-radius: 12px;
-  color: var(--roadmap-accent);
-  background: var(--roadmap-tile);
-}
-.roadmap-art i {
-  display: grid;
-  place-items: center;
-  min-width: clamp(43px, 4.5vw, 54px);
-  height: clamp(46px, 5vw, 59px);
-  padding: 0 7px;
+  flex-direction: column;
+  align-items: flex-start;
   background: #fffefa;
-  border: 1px solid currentColor;
-  border-radius: 9px;
-  font-size: clamp(1.5rem, 2.7vw, 1.95rem);
-  font-weight: 850;
-  font-style: normal;
-  transform: rotate(-7deg);
+  padding: clamp(20px, 2.5vw, 32px);
 }
-.roadmap-art i:nth-child(2) { transform: rotate(8deg); }
-.roadmap-card.global .roadmap-art i { border-radius: 3px 10px 10px 3px; border-left-width: 5px; }
-.roadmap-card.debate .roadmap-art i { border-radius: 45% 45% 45% 12%; }
-.landing .roadmap-card h3 { font-size: clamp(1.4rem, 2.65vw, 1.9rem); margin: 20px 0 10px; }
+.landing .roadmap-card h3 { font-size: clamp(1.35rem, 2.3vw, 1.7rem); margin: 0 0 8px; }
 .roadmap-card p { color: var(--muted); }
+.roadmap-card > :last-child { margin-top: auto; }
 .roadmap-levels { display: flex; flex-wrap: wrap; gap: 9px; }
 .roadmap-levels a {
   display: inline-flex;
@@ -129,5 +92,16 @@
   text-decoration: none;
   font-weight: 740;
 }
-.roadmap-levels a:hover { background: var(--roadmap-tile); }
+.roadmap-levels a:hover { background: #edf4eb; }
 .roadmap-link { font-weight: 750; text-underline-offset: 4px; }
+
+.header nav [aria-current="page"],
+.header .nav-group:has(.nav-options [aria-current="page"]) > a {
+  color: var(--darker);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.section .stage h2, .section .course-list-extra h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
