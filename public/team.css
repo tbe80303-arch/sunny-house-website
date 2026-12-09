@@ -1,6 +1,6 @@
-#home-team { scroll-margin-top: 86px; }
+#home-team, #home-teaching { scroll-margin-top: 86px; }
 .team {
-  background: radial-gradient(ellipse at 85% 12%, #22594b 0, transparent 46%), var(--darker);
+  background: var(--darker);
   color: #fffdf7;
   padding-block: clamp(38px, 6.5vw, 84px);
 }
@@ -14,16 +14,15 @@
 }
 .team-heading h2 { margin: 0; font-size: clamp(2.25rem, 5.2vw, 4.6rem); text-wrap: wrap; }
 .team-heading h2 span { color: var(--gold); }
-.team-intro { max-width: 32ch; color: #dceee5; }
-.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.65vw, 22px); }
+.team-program-link { color: #e8f4ed; font-weight: 650; text-underline-offset: .25em; justify-self: start; }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.65vw, 24px); }
 .team-member {
   margin: 0;
   overflow: hidden;
   background: #fffdf7;
   color: var(--ink);
   border: 1px solid #ffffff50;
-  border-radius: 17px;
-  box-shadow: 0 16px 32px #052b2359;
+  border-radius: 16px;
   min-width: 0;
 }
 .team-photo {
@@ -45,7 +44,7 @@
 .team-member strong {
   position: relative;
   display: table;
-  margin: -14px 0 8px;
+  margin: -12px 0 8px;
   padding: 3px 13px;
   border-radius: 8px;
   background: var(--gold);

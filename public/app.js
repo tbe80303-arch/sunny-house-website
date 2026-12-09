@@ -1,4 +1,4 @@
-import {bindPageScroll,revealContent,scrollToSection} from './motion.js';
+import {bindPageScroll,scrollToSection} from './motion.js';
 import {catalog,vocab,sample} from './content.js';
 import {courses as courseData} from './courses.js';
 const $=(selector,root=document)=>root.querySelector(selector);
@@ -28,10 +28,10 @@ let view=0;
 let lastResult=null;
 let afterAuth='';
 let cleanup=()=>{};
-let stopReveals=()=>{};
 async function api(path,data,raw) {
   const res=await fetch('/api/'+path, data===undefined&&!raw?{}:raw?{method:'POST',body:raw,headers:{'Content-Type':raw.type}}:{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json'}});
-  const payload=await res.json();
+  const payload=await res.json().catch(()=>null);
+  if(!payload)throw Object.assign(new Error('Máy chủ chưa phản hồi. Vui lòng thử lại.'),{status:res.status});
   if(!res.ok)throw Object.assign(new Error(payload.error||'Máy chủ chưa phản hồi.'),{status:res.status});
   return payload;
 }
@@ -62,23 +62,23 @@ function needPlacement() {
 }
 function stagesGrid() {
   const notes=['Làm quen từ và câu ngắn.','Nghe hội thoại và đọc mô tả.','Đọc hiểu câu chuyện và nghe lấy chi tiết.'];
-  return '<div class="grid">'+stages.map((key,i)=>'<article class="card stage"><h3>'+names[key]+'</h3><p>'+notes[i]+'</p>'+button('course/'+key,'Xem khóa học','outline')+'</article>').join('')+'</div>';
+  return '<div class="grid">'+stages.map((key,i)=>'<article class="card stage"><h2>'+names[key]+'</h2><p>'+notes[i]+'</p>'+button('course/'+key,'Xem khóa học','outline')+'</article>').join('')+'</div>';
 }
 function home(anchor) {
   main.innerHTML=`<div class="landing">
   <section class="hero"><div class="wrap landing-hero">
-    <div class="hero-copy"><p class="hero-label">SUNNY HOUSE · TIẾNG ANH CAMBRIDGE</p>
-      <h1>Vững từng bước, <em>tự tin nói tiếng Anh</em></h1>
-      <p>Học tiếng Anh cùng MS Thủy. Chọn lộ trình phù hợp cho con và luyện tiếng Anh qua bài nghe, từ vựng và trò chơi.</p>
+    <div class="hero-copy">
+      <h1>Học tiếng Anh cùng <em>Ms Thủy</em></h1>
+      <p>Luyện tiếng Anh theo trình độ của con. Xem đội ngũ giảng dạy, nội dung từng khóa và học phí trước khi chọn lớp.</p>
       <div class="actions">${button('start','Làm bài đầu vào miễn phí','gold')}${button('home/path','Xem lộ trình','outline')}</div>
     </div>
-    <figure class="figure"><img class="founder-portrait" src="/images/ms-thuy-tesol.webp" alt="Ms Thủy mặc áo tốt nghiệp và cầm bìa chứng chỉ TESOL" width="850" height="830" fetchpriority="high"><figcaption class="nametag">Ms Thủy <span>Founder SUNNY HOUSE</span></figcaption></figure>
+    <figure class="figure"><img class="founder-portrait" src="/images/ms-thuy-tesol.webp" alt="Ms Thủy mặc áo tốt nghiệp và cầm bìa chứng chỉ TESOL" width="850" height="830" fetchpriority="high"><figcaption class="nametag">Ms Thủy <span>Sáng lập Sunny House</span></figcaption></figure>
   </div><div class="wrap">${credentials}</div></section>
   <section class="team" id="home-team" aria-labelledby="team-title">
    <div class="wrap">
     <div class="team-heading">
       <h2 id="team-title">Đội ngũ <span>giảng dạy</span></h2>
-      <p class="team-intro">Gặp thầy cô và xem mỗi người phụ trách chương trình nào tại Sunny House.</p>
+      <a class="team-program-link" href="#home/teaching">Xem chương trình thầy cô phụ trách</a>
     </div>
     <div class="team-grid">
       <figure class="team-member">
@@ -100,7 +100,7 @@ function home(anchor) {
     </div>
    </div>
   </section>
-  <section class="wrap teaching" id="lop-hoc" aria-labelledby="program-title">
+  <section class="wrap teaching" id="home-teaching" aria-labelledby="program-title">
     <h2 id="program-title">Các chương trình giảng dạy</h2>
     <div class="program-grid">
       <article class="program program-cambridge">
@@ -147,34 +147,30 @@ function home(anchor) {
     <p class="intro">Xem nội dung, thời lượng và học phí của từng chương trình.</p>
     <div class="grid two roadmap-grid">
       <article class="card roadmap-card cambridge">
-      <div class="roadmap-art" aria-hidden="true"><i>A</i><i>B</i><i>C</i></div>
       <h3>Cambridge Young Learners</h3><p>Từ câu ngắn đến kể chuyện, luyện bốn kỹ năng theo từng cấp độ Cambridge.</p>
       <div class="roadmap-levels"><a href="#course/starters">Pre-A1 Starters</a><a href="#course/movers">A1 Movers</a><a href="#course/flyers">A2 Flyers</a></div>
       </article>
       <article class="card roadmap-card global">
-      <div class="roadmap-art" aria-hidden="true"><i>6</i><i>7</i></div>
       <h3>Global Success</h3><p>Củng cố từ vựng, ngữ pháp và phát âm theo chương trình lớp 6 hoặc lớp 7.</p>
       <a class="roadmap-link" href="#course/global-success">Chọn lớp Global Success</a>
       </article>
       <article class="card roadmap-card debate">
-      <div class="roadmap-art" aria-hidden="true"><i>“</i><i>”</i></div>
       <h3>Kids Debate</h3><p>Luyện nêu ý kiến, đưa ví dụ và phản biện lịch sự bằng tiếng Anh.</p>
       <a class="roadmap-link" href="#course/kids-debate">Xem lộ trình Kids Debate</a>
       </article>
       <article class="card roadmap-card teachers">
-      <div class="roadmap-art" aria-hidden="true"><i>Aa</i></div>
       <h3>Tiếng Anh giao tiếp cho giáo viên</h3><p>Thực hành hướng dẫn lớp học, phản hồi bài và trao đổi với phụ huynh.</p>
       <a class="roadmap-link" href="#course/conversation">Xem lộ trình cho giáo viên</a>
       </article>
     </div>
   </div></section>
-  <section class="section"><div class="wrap"><p class="landing-label">BÀI ĐẦU VÀO</p><h2>Bắt đầu từ đâu?</h2><div class="grid">
+  <section class="section"><div class="wrap"><h2>Bắt đầu học tại Sunny House</h2><div class="grid">
     <article class="card"><span class="step">1</span><h3>Làm bài đầu vào</h3><p>Chọn nhóm người học để nhận bài phù hợp.</p><a href="#start">Bắt đầu làm bài</a></article>
     <article class="card"><span class="step">2</span><h3>Xem kết quả và lộ trình</h3><p>Xem kỹ năng cần ôn và trao đổi với Ms Thủy.</p><a href="#consult">Nhận tư vấn</a></article>
     <article class="card"><span class="step">3</span><h3>Luyện tập mỗi ngày</h3><p>Luyện đề ngắn, nghe từ mới và chơi cùng bạn.</p><a href="#practice">Xem bài luyện</a></article>
   </div></div></section>
   <section class="section alternate"><div class="wrap landing-split">
-    <div><p class="landing-label">LUYỆN TẬP TRỰC TUYẾN</p><h2>Học thêm giữa các buổi trên lớp</h2><p class="intro">Mở bài luyện, nghe lại từ khó hoặc chọn một trò chơi theo cấp độ của con.</p></div>
+    <div><h2>Học thêm giữa các buổi trên lớp</h2><p class="intro">Mở bài luyện, nghe lại từ khó hoặc chọn một trò chơi theo cấp độ của con.</p></div>
     <div class="landing-quick">
       <a href="#practice"><strong>Luyện đề</strong><span>Bài nghe, đọc và viết theo cấp độ</span></a>
       <a href="#vocab"><strong>Thẻ từ vựng</strong><span>Nghe phát âm và ôn từ đã lưu</span></a>
@@ -182,7 +178,7 @@ function home(anchor) {
     </div>
   </div></section>
   <section class="section" id="home-questions"><div class="wrap landing-split">
-    <div><p class="landing-label">DÀNH CHO PHỤ HUYNH</p><h2>Câu hỏi thường gặp</h2></div>
+    <div><h2>Câu hỏi thường gặp</h2></div>
     <div class="landing-faq">
       <details name="home-faq"><summary>Con nên bắt đầu ở cấp độ nào?</summary><p>Hãy cho con làm bài đầu vào miễn phí. Bài cho học sinh tiểu học gợi ý Starters, Movers hoặc Flyers theo kết quả nghe và đọc.</p></details>
       <details name="home-faq"><summary>Bài đang làm có được lưu không?</summary><p>Khi đăng nhập, tiến độ có thể đồng bộ để con tiếp tục trên thiết bị khác.</p></details>
@@ -191,18 +187,28 @@ function home(anchor) {
   </div></section>
   <section class="section landing-cta"><div class="wrap landing-split"><div><h2>Trao đổi về lộ trình của con</h2><p>Cho Ms Thủy biết độ tuổi và mục tiêu học để được tư vấn bước tiếp theo.</p></div><div class="actions">${button('consult','Nhận tư vấn','gold')}${button('about','Giới thiệu Ms Thủy','outline')}</div></div></section>
   </div>`;
-  if(['path','questions','team'].includes(anchor))scrollToSection(document.getElementById('home-'+anchor));
+  if(['path','questions','team','teaching'].includes(anchor))scrollToSection(document.getElementById('home-'+anchor));
 }
 function about() {
-  main.innerHTML=section('Về SUNNY HOUSE','<article class="card"><h3>Ms Thủy · Founder SUNNY HOUSE</h3><p>Ms Thủy sinh năm 2000, tốt nghiệp ngành Ngôn ngữ Anh tại Trường Đại học Công nghiệp. Cô có chứng chỉ nghiệp vụ sư phạm cấp tiểu học và THCS, cùng chứng chỉ TESOL.</p><p>Cô có hơn 6 năm kinh nghiệm dạy trẻ mầm non, học sinh tiểu học và tiếng Anh giao tiếp cho người đi làm.</p>'+button('consult','Nhận tư vấn','gold')+'</article>');
+  main.innerHTML=section('Về Sunny House',`
+    <article class="card founder-profile">
+      <img src="/images/ms-thuy-tesol.webp" alt="Ms Thủy trong trang phục tốt nghiệp, cầm bìa chứng chỉ TESOL" width="850" height="830">
+      <div>
+        <h2>Ms Thủy</h2>
+        <p class="intro">Sáng lập Sunny House</p>
+        <p>Ms Thủy sinh năm 2000, tốt nghiệp ngành Ngôn ngữ Anh tại Trường Đại học Công nghiệp. Cô có chứng chỉ nghiệp vụ sư phạm cấp tiểu học và THCS, cùng chứng chỉ TESOL.</p>
+        <p>Cô có hơn 6 năm kinh nghiệm dạy trẻ mầm non, học sinh tiểu học và tiếng Anh giao tiếp cho người đi làm.</p>
+        <div class="actions">${button('consult','Nhận tư vấn','gold')}${button('home/team','Xem đội ngũ','outline')}</div>
+      </div>
+    </article>`);
 }
 function courseCard(key,description='') {
-  return '<article class="card stage"><h3>'+esc(courseNames[key])+'</h3>'+
+  return '<article class="card stage"><h2>'+esc(courseNames[key])+'</h2>'+
     (description?'<p>'+esc(description)+'</p>':'')+
     button('course/'+key,'Xem khóa học','outline')+'</article>';
 }
 function globalSuccessCard() {
-  return '<article class="card stage"><h3>Global Success</h3><p>Lộ trình riêng cho lớp 6 và lớp 7.</p>'+
+  return '<article class="card stage"><h2>Global Success</h2><p>Lộ trình riêng cho lớp 6 và lớp 7.</p>'+
     button('course/global-success','Chọn lớp','outline')+'</article>';
 }
 function courses(key) {
@@ -215,7 +221,7 @@ function courses(key) {
     main.innerHTML=section('Khóa học tại SUNNY HOUSE',stagesGrid()+
       '<div class="tabs grid">'+courseCard('conversation')+
       globalSuccessCard()+courseCard('kids-debate')+
-      '<article class="card"><h3>Kèm 1–1</h3>'+button('consult/one','Nhận tư vấn','outline')+'</article></div>');
+      '<article class="card course-list-extra"><h2>Kèm 1–1</h2>'+button('consult/one','Nhận tư vấn','outline')+'</article></div>');
     return;
   }
   if(!Object.hasOwn(courseData,key))return missing();
@@ -226,7 +232,9 @@ function courses(key) {
       <summary>${esc(stage.title)}</summary>
       <div class="stack tabs">${stage.units.map(({title,lines})=>'<details class="card"><summary>'+esc(title)+'</summary>'+list(lines)+'</details>').join('')}</div>
     </details>`).join('');
-  const table=({columns,rows,classComparison},label)=>`<div class="course-compare${classComparison?' class-comparison':''}">
+  const table=({columns,rows,classComparison},label)=>`
+    ${columns&&!classComparison?'<p class="table-scroll-hint">Vuốt ngang để xem đủ các cột.</p>':''}
+    <div class="course-compare${columns?' plan-compare':''}${classComparison?' class-comparison':''}"${columns&&!classComparison?' tabindex="0" role="region" aria-label="'+esc(label)+'"':''}>
     <table aria-label="${esc(label)}">
       ${columns?'<thead><tr>'+columns.map(value=>'<th scope="col">'+esc(value)+'</th>').join('')+'</tr></thead>':''}
       <tbody>${rows.map(([heading,...values])=>'<tr><th scope="row">'+esc(heading)+'</th>'+
@@ -246,9 +254,9 @@ function courses(key) {
     <p class="intro">${esc(course.overview)}</p>
     ${course.textbook?'<p><strong>Giáo trình.</strong> '+esc(course.textbook)+'</p>':''}
     <div class="actions tabs">${button('consult/'+key,'Nhận tư vấn khóa này','gold')}${button(index,index==='courses'?'Xem các khóa học':'Xem các lớp Global Success','outline')}</div>
-    <h2>Lịch học và học phí</h2>${feeMarkup}
+    <h2 class="course-section-title">Lịch học và học phí</h2>${feeMarkup}
     ${course.feeNote?'<p class="fee-note">'+esc(course.feeNote)+'</p>':''}
-    <h2 class="tabs">Lộ trình học</h2>
+    <h2 class="course-section-title">Lộ trình học</h2>
     ${course.roadmapNote?'<p class="intro">'+esc(course.roadmapNote)+'</p>':''}
     <div class="stack">${stagesMarkup}</div>
     ${course.skills?'<h2 class="tabs">Bốn kỹ năng được rèn luyện</h2><div class="grid two">'+cards(course.skills)+'</div>':''}
@@ -748,8 +756,7 @@ async function teacher(key,id,stamp) {
 function missing() {
   main.innerHTML=section('Không tìm thấy trang',button('home','Về trang chủ','outline'));
 }
-async function render(){
-  stopReveals();
+async function render(moveFocus=false){
   cleanup();cleanup=()=>{};
   const stamp=++view;
   const [path='home',key,id]=turn();
@@ -768,6 +775,9 @@ async function render(){
   $('#menu').setAttribute('aria-expanded','false');
   $('#nav').classList.remove('open');
   closeNavGroups();
+  const currentLink=[...nav.querySelectorAll('a[href^="#"]')].find(link=>link.getAttribute('href')===location.hash);
+  for(const link of nav.querySelectorAll('a[aria-current="page"]'))link.removeAttribute('aria-current');
+  currentLink?.setAttribute('aria-current','page');
   main.innerHTML=section('Đang tải…','');
   try {
     switch(path) {
@@ -797,7 +807,16 @@ async function render(){
     if(stamp!==view)return;
     main.innerHTML=section('Chưa mở được trang','<p class="error">'+esc(error.message)+'</p>'+(staffMode?button('teacher','Về khu vực giảng viên','outline'):error.status===403?needPlacement():button('home','Về trang chủ','outline')));
   } finally {
-    if(stamp===view && !staffMode)stopReveals=revealContent(main);
+    if(stamp===view) {
+      if(moveFocus) {
+        const target=(!path||path==='home')&&key?document.getElementById('home-'+key):null;
+        const heading=(target&&$('h2',target))||$('h1',main);
+        if(heading) {
+          heading.tabIndex=-1;
+          heading.focus({preventScroll:true});
+        }
+      }
+    }
   }
 }
 const nav=$('#nav');
@@ -873,10 +892,14 @@ $('#staff-logout').onclick=async()=>{
     control.disabled=false;
   }
 };
+$('#skip-main').addEventListener('click',event=>{
+  event.preventDefault();
+  main.focus();
+});
 bindPageScroll($('.header'),$('#back-to-top'));
 window.addEventListener('hashchange',()=>{
-  if(!/^#home\/(path|questions|team)$/.test(location.hash))window.scrollTo(0,0);
-  void render();
+  if(!/^#home\/(path|questions|team|teaching)$/.test(location.hash))window.scrollTo(0,0);
+  void render(true);
 });
 try {await refresh();} catch {state={user:null,unlocked:false};}
 await render();
