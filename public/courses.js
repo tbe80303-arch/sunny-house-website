@@ -1,6 +1,7 @@
 import {roadmaps} from './course-roadmaps.js';
 import {courseFees} from './course-fees.js';
 import {teacherRoadmap} from './teacher-roadmap.js';
+import {hospitalityRoadmap} from './hospitality-roadmap.js';
 
 const sessions = (start, lessons) => lessons.map(([title, ...lines], index) => ({
   title: 'Buổi ' + (start + index) + ' · ' + title,
@@ -43,6 +44,16 @@ export const courses = {
     feeNote: 'Dấu — đánh dấu ô chưa có thông tin trong bảng English for Work. Lịch học linh động, vui lòng liên hệ trung tâm để thống nhất ngày và giờ.',
     roadmapNote: 'Lộ trình đề xuất gồm 12 buổi mỗi tháng. Gói tháng bắt đầu với 12 buổi đầu, gói 6 tháng gồm 72 buổi và có thể điều chỉnh theo mục tiêu giảng dạy.',
     stages: teacherRoadmap
+  },
+  hospitality: {
+    name: 'Tiếng Anh giao tiếp chuyên ngành Quản trị khách sạn',
+    overview: 'Luyện giao tiếp với khách ở quầy lễ tân, trong thời gian lưu trú và tại nhà hàng. Mỗi bài có từ vựng, mẫu câu và tình huống đóng vai.',
+    fees: [
+      ['Học phí', 'Liên hệ Sunny House để xác nhận'],
+      ['Lịch học và thời lượng', 'Liên hệ Sunny House để xác nhận']
+    ],
+    roadmapNote: 'Tài liệu hiện có 28 bài. Lộ trình giữ số thứ tự của tài liệu gốc, trong đó chưa có bài 22 và bài 26.',
+    stages: hospitalityRoadmap
   },
   'global-6': globalSuccess(6),
   'global-7': globalSuccess(7),
