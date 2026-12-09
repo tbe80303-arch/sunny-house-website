@@ -159,8 +159,8 @@ function home(anchor) {
       <a class="roadmap-link" href="#course/kids-debate">Xem lộ trình Kids Debate</a>
       </article>
       <article class="card roadmap-card teachers">
-      <h3>Tiếng Anh giao tiếp cho giáo viên</h3><p>Thực hành hướng dẫn lớp học, phản hồi bài và trao đổi với phụ huynh.</p>
-      <a class="roadmap-link" href="#course/conversation">Xem lộ trình cho giáo viên</a>
+      <h3>Tiếng Anh giao tiếp</h3><p>Chọn lộ trình dành cho giáo viên hoặc giao tiếp chuyên ngành Quản trị khách sạn.</p>
+      <a class="roadmap-link" href="#course/conversation">Xem hai chủ đề giao tiếp</a>
       </article>
     </div>
   </div></section>
@@ -211,7 +211,42 @@ function globalSuccessCard() {
   return '<article class="card stage"><h2>Global Success</h2><p>Lộ trình riêng cho lớp 6 và lớp 7.</p>'+
     button('course/global-success','Chọn lớp','outline')+'</article>';
 }
-function courses(key) {
+function conversationOverview() {
+  const teacher=courseData.conversation;
+  const hotel=courseData.hospitality;
+  const plans=teacher.feeSections[0].blocks[0].rows;
+  const [,monthlyFee,sixMonthFee]=plans.find(([label])=>label==='Học phí');
+  const [,monthlyLength,sixMonthLength]=plans.find(([label])=>label==='Thời lượng');
+  const hotelLessons=hotel.stages.reduce((total,stage)=>total+stage.units.length,0);
+  main.innerHTML=section('Tiếng Anh giao tiếp',`
+    <div class="grid two">
+      <article class="card stage">
+        <h2>${esc(teacher.name)}</h2>
+        <p>${esc(teacher.overview)}</p>
+        <ul>
+          <li>Gói tháng: ${esc(monthlyFee)} · ${esc(monthlyLength)}</li>
+          <li>Gói 6 tháng: ${esc(sixMonthFee)} · ${esc(sixMonthLength)}</li>
+        </ul>
+        ${button('course/conversation/teachers','Xem lộ trình cho giáo viên','outline')}
+      </article>
+      <article class="card stage">
+        <h2>${esc(hotel.name)}</h2>
+        <p>${esc(hotel.overview)}</p>
+        <ul>
+          <li>${hotelLessons} bài, từ đón khách và đặt phòng đến xử lý phàn nàn và thanh toán.</li>
+          <li>Học phí: ${esc(hotel.fees[0][1])}.</li>
+        </ul>
+        ${button('course/conversation/hospitality','Xem lộ trình Quản trị khách sạn','outline')}
+      </article>
+    </div>`, 'Chọn chủ đề theo công việc và xem học phí, nội dung từng bài.');
+}
+
+function courses(key,topic) {
+  if(key==='conversation'){
+    if(!topic)return conversationOverview();
+    if(topic==='hospitality')key='hospitality';
+    else if(topic!=='teachers')return missing();
+  }
   if(key==='global-success'){
     main.innerHTML=section('Global Success','<div class="grid two">'+courseCard('global-6')+courseCard('global-7')+'</div>',
       'Chọn lộ trình theo lớp của học sinh.');
@@ -219,7 +254,9 @@ function courses(key) {
   }
   if(!key){
     main.innerHTML=section('Khóa học tại SUNNY HOUSE',stagesGrid()+
-      '<div class="tabs grid">'+courseCard('conversation')+
+      '<div class="tabs grid"><article class="card stage"><h2>Tiếng Anh giao tiếp</h2>'+
+      '<p>Lộ trình dành cho giáo viên và ngành Quản trị khách sạn.</p>'+
+      button('course/conversation','Chọn chủ đề','outline')+'</article>'+
       globalSuccessCard()+courseCard('kids-debate')+
       '<article class="card course-list-extra"><h2>Kèm 1–1</h2>'+button('consult/one','Nhận tư vấn','outline')+'</article></div>');
     return;
@@ -249,11 +286,13 @@ function courses(key) {
         return '<p>'+esc(block)+'</p>';
       }).join('')+'</article>').join('')+'</div>'
     : '<article class="card">'+table({rows:course.fees},'Lịch học và học phí')+'</article>';
-  const index=key.startsWith('global-')?'course/global-success':'courses';
+  const isConversation=['conversation','hospitality'].includes(key);
+  const index=key.startsWith('global-')?'course/global-success':isConversation?'course/conversation':'courses';
+  const indexLabel=isConversation?'Xem hai chủ đề giao tiếp':index==='courses'?'Xem các khóa học':'Xem các lớp Global Success';
   main.innerHTML=section(esc(courseNames[key]),`
     <p class="intro">${esc(course.overview)}</p>
     ${course.textbook?'<p><strong>Giáo trình.</strong> '+esc(course.textbook)+'</p>':''}
-    <div class="actions tabs">${button('consult/'+key,'Nhận tư vấn khóa này','gold')}${button(index,index==='courses'?'Xem các khóa học':'Xem các lớp Global Success','outline')}</div>
+    <div class="actions tabs">${button('consult/'+key,'Nhận tư vấn khóa này','gold')}${button(index,indexLabel,'outline')}</div>
     <h2 class="course-section-title">Lịch học và học phí</h2>${feeMarkup}
     ${course.feeNote?'<p class="fee-note">'+esc(course.feeNote)+'</p>':''}
     <h2 class="course-section-title">Lộ trình học</h2>
@@ -784,7 +823,7 @@ async function render(moveFocus=false){
       case '':case 'home':home(key);break;
       case 'about':about();break;
       case 'courses':courses();break;
-      case 'course':courses(key);break;
+      case 'course':courses(key,id);break;
       case 'auth':await auth(stamp);break;
       case 'start':start();break;
       case 'paper':await paper(key,stamp);break;
